@@ -68,4 +68,20 @@ Il faudra confirmer les usages avec une recherche d’appels et des tests de che
 5. Concevoir le ServiceIhm partagé puis des adaptateurs indépendants console et web, conformément à la page IHM.
 6. N’implémenter blockchain, DHT et réseau qu’avec contrats et persistance explicitement conçus; ils ne sont pas des fonctions actuellement disponibles.
 
+
+## Défauts relevés dans les modules applicatifs autonomes
+
+Ces défauts concernent les prototypes présents dans src/mastermodule/module/; ils ne bloquent pas le démarrage MasterKernel actuel, puisque ces modules ne sont pas lancés par le chemin normal.
+
+- **Cloudflare — point d’entrée non importable** : main.py importe module_cloudflare.cloudflare_client.CloudflareClient, mais le dépôt ne contient pas cloudflare_client.py; la classe est dans module_cloudflare.py. Config() cherche par défaut module_cloudflare.conf, alors que le dossier contient config.yml. Config._parse() attend des lignes KEY=VALUE, pas du YAML. Sans correction/câblage externe, le point d’entrée ne peut pas lire le fichier livré.
+- **CO₂ — Python récent** : Sensor.receive() utilise time.clock(), supprimé depuis Python 3.8, donc incompatible avec Python >=3.10 annoncé par pyproject.toml.
+- **CO₂ — calibration** : SondeCalibration() transmet un entier à send(), qui appelle len(command); la méthode échoue.
+- **CO₂ — socket client** : MySocket référence socket.AF_INET alors que seul l’alias s est importé; plusieurs méthodes omettent self et le client réseau est en plus commenté dans SondeCo2_client.py.
+- **CO₂ — statut et mesures** : le client manipule l’état du capteur comme attribut de classe à un endroit et variable locale à un autre, et lance deux mesures par cycle.
+- **CO₂ — interface serveur** : les threads socket modifient directement des widgets Tkinter; les mises à jour d’interface doivent être renvoyées au thread graphique. Aucun arrêt propre du serveur n’est défini.
+- **CO₂ — chemins fixes** : l’écriture de mesures vise un chemin absolu sous /home/pi; il ne correspond pas à l’espace projet MasterLib et dépend d’un répertoire externe.
+- **Bittensor, IA et ReineRouge** : les fichiers d’entrée sont vides ou squelettiques; les noms de dossiers ne signalent pas une capacité active.
+
+Détail des méthodes et limites : [Dictionnaire des modules applicatifs](https://github.com/Poparnassus30/MasterLib/wiki/13%29-Dictionnaire-des-modules-applicatifs).
+
 [Architecture générale](https://github.com/Poparnassus30/MasterLib/wiki/1%29-Architecture-g%C3%A9n%C3%A9rale) · [IHM](https://github.com/Poparnassus30/MasterLib/wiki/5%29-IHM) · [Modules et extensions](https://github.com/Poparnassus30/MasterLib/wiki/8%29-Modules-et-extensions) · [Services historiques](https://github.com/Poparnassus30/MasterLib/wiki/10%29-Services-et-framework-historique)
