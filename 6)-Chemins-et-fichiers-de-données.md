@@ -13,7 +13,7 @@ La classe de données immuable `Paths` rassemble les chemins calculés pour une 
 | `Paths.module_socket(module_name)` | Nettoie le nom du module pour en faire un nom de fichier et retourne un chemin sous `socket_dir`. Le nom finit par `.sock`; il ne prouve pas que le transport IPC actuel utilise un socket Unix. |
 | `_default_app_root(explicit=None)` | Priorité : chemin explicite; variable `APP_PATH`; dossier du fichier `__main__`; sinon dossier courant. Les chemins sont développés puis résolus. |
 | `_xdg_dirs(app_name)` | Sur Linux, construit les répertoires sous `XDG_DATA_HOME`, `XDG_CONFIG_HOME` et `XDG_CACHE_HOME` avec valeurs par défaut dans `~/.local/share`, `~/.config` et `~/.cache`. Sur Windows, utilise APPDATA et LOCALAPPDATA. |
-| `build_paths(app_name, app_root=None, mode="auto")` | Résout la racine; permet à `MASTERSTRUCT_WORKSPACE=local|xdg` de forcer le mode; en mode auto, choisit local si `data/` ou `config/` existe à la racine, sinon XDG; calcule les chemins et crée les dossiers. |
+| `build_paths(app_name, app_root=None, mode="auto")` | Résout la racine; permet à `MASTERSTRUCT_WORKSPACE=local` ou `MASTERSTRUCT_WORKSPACE=xdg` de forcer le mode; en mode auto, choisit local si `data/` ou `config/` existe à la racine, sinon XDG; calcule les chemins et crée les dossiers. |
 
 ## Arborescence en mode local
 
