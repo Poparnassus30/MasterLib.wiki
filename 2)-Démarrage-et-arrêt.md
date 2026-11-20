@@ -1,0 +1,1 @@
+le parcours réel de master start à l’exécution du noyau, puis à master stop.
