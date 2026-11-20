@@ -78,18 +78,87 @@ Les étapes ci-dessous donnent un ordre de travail. Elles sont à confirmer au f
 
 **État au commit documenté :** le transport constaté est local ; le réseau distribué et la blockchain sont des objectifs de conception, pas des capacités opérationnelles.
 
-## 5. Ce qui n’est pas encore décidé
+## 5. Vision finale — réseau d’instances ReineRouge
 
-La vision doit rester assez précise pour guider le code sans transformer des hypothèses en décisions déjà prises. Plusieurs sujets nécessitent une conception avant implémentation :
+La vision à long terme est de faire fonctionner plusieurs machines comme un réseau coordonné. Chaque machine héberge une instance MasterLib avec son propre noyau local ; l’application ReineRouge utilise ces instances pour répartir ses fonctions métier et ses calculs, notamment ceux de ses différents cortex IA.
 
-- Le contrat exact d’un module et sa compatibilité entre versions de MasterLib.
-- Le format durable du registre et sa frontière avec la configuration, les journaux et les données métier.
-- Les droits permettant à une interface ou à un module de lire ou modifier l’état.
-- Le protocole et le modèle de sécurité des communications entre machines.
-- Le rôle exact d’une blockchain éventuelle et la manière dont elle coexisterait avec l’état opérationnel local.
-- Le mécanisme d’installation, mise à jour, isolation et retour arrière des modules.
+Le réseau ne doit pas être un simple accès distant à un serveur unique. Une instance doit conserver son état local et pouvoir gérer proprement les coupures réseau ; les tâches déjà acceptées ne doivent pas disparaître parce que le poste depuis lequel l’utilisateur dialoguait s’éteint ou perd sa connexion.
 
-## 6. Comment utiliser cette feuille de route
+### 5.1 Rôles maître et esclave
+
+- **Instance maître / coordinatrice :** reçoit ou relaie les demandes autorisées, les transforme en tâches, garde leur état, choisit les instances capables de les traiter et rassemble les résultats.
+- **Instances esclaves / exécutantes :** annoncent leurs capacités et ressources disponibles, acceptent des tâches compatibles, les exécutent localement et renvoient leur résultat ainsi que les éléments permettant de contrôler son intégrité.
+- **Point d’interaction :** l’utilisateur peut se connecter depuis un appareil ou une instance différente du maître. Le point d’accès transmet sa demande au réseau ; il n’est pas nécessairement la machine qui réalise le calcul.
+- **Nœud hors ligne :** quand une instance perd le réseau, ses tâches et changements déjà enregistrés localement doivent rester en attente et être synchronisés à la reconnexion, selon les règles de priorité et de conflit qui restent à définir.
+
+Ces noms décrivent les rôles visés, pas une topologie déjà implémentée. Il reste à choisir si le rôle maître est permanent, élu, redondant ou attribué selon la session. Le réseau devra aussi éviter qu’une panne du maître bloque toutes les tâches.
+
+### 5.2 Répartition du calcul et des cortex
+
+ReineRouge pourrait découper une demande en unités de travail, puis demander à MasterLib de les affecter aux instances selon leurs capacités déclarées : processeur, mémoire, accélérateur éventuel, logiciels disponibles, charge, latence réseau, disponibilité et règles de sécurité.
+
+Une instance peut héberger un ou plusieurs services ou cortex spécialisés. Le planificateur ne doit pas supposer que tous les nœuds savent exécuter toutes les tâches : chaque capacité doit être décrite et versionnée. Les tâches longues doivent avoir un état persistant et des règles de reprise ; les résultats partiels, les délais et les tentatives répétées doivent être gérés explicitement.
+
+La **logique de répartition, d’ordonnancement et de transport** relève de MasterLib ou de ses services génériques. La **décomposition cognitive d’une demande, le choix métier des cortex et l’interprétation de leurs réponses** relèvent de ReineRouge. Cette frontière reste à préciser par des contrats communs.
+
+### 5.3 File de tâches et tolérance aux coupures
+
+Le fonctionnement envisagé est le suivant :
+
+1. Une demande est reçue par ReineRouge et convertie en tâche décrite par un identifiant, un objectif, des contraintes, une priorité et un contexte autorisé.
+2. L’instance qui accepte la tâche enregistre d’abord une entrée durable dans sa file locale ; la tâche ne dépend donc pas de la durée de vie du terminal ou du poste utilisateur.
+3. Le réseau vérifie l’identité et l’intégrité des données reçues, puis publie ou réplique l’état de la tâche.
+4. Le maître attribue le travail à une instance disponible, ou le laisse en attente si aucune capacité n’est joignable.
+5. L’instance exécutante renvoie l’état et le résultat. Le demandeur ou le maître contrôle le résultat avant de le marquer comme validé.
+6. Les changements importants peuvent être diffusés immédiatement ; une synchronisation périodique réconcilie les états et réduit le risque de perte après une coupure.
+
+Ce parcours est une cible de conception, pas le comportement du code actuel. Il faudra définir les garanties de livraison, les accusés de réception, les doublons, l’idempotence, les conflits, l’expiration, l’annulation, les reprises et la conservation des tâches.
+
+### 5.4 Place envisagée de la blockchain
+
+La blockchain n’est pas censée effectuer elle-même les calculs IA. Sa place éventuelle serait de fournir aux instances un mécanisme partagé de confiance et de traçabilité : identité des nœuds, versions reconnues, annonces ou changements importants du registre distribué, publication de tâches, attribution, transitions d’état et preuves d’intégrité.
+
+Les gros contextes et résultats de calcul resteraient probablement stockés et transmis hors chaîne, dans les espaces de données adaptés ; la chaîne pourrait référencer leurs empreintes cryptographiques et leurs emplacements autorisés. Une empreinte permet de détecter qu’un contenu a changé, mais **ne prouve pas à elle seule que le calcul est correct**, que le résultat est vrai ou que l’émetteur est autorisé. Il faut donc concevoir séparément signatures, permissions, validation métier et éventuelles preuves de calcul.
+
+Le consensus, la gouvernance, la résistance aux nœuds malveillants, la confidentialité, les coûts et les mécanismes de mise à jour ne sont pas définis. La blockchain doit répondre à un besoin concret que le registre local et un journal répliqué ne résolvent pas ; elle ne doit pas être ajoutée simplement parce que le réseau est distribué.
+
+### 5.5 Répartition des responsabilités entre MasterLib et ReineRouge
+
+| Sujet | MasterLib, socle générique | ReineRouge, application métier |
+|---|---|---|
+| Exécution | Noyau local, services, processus, supervision, cycle de vie des composants. | Choix des fonctions métier à lancer. |
+| Réseau | Identité technique des instances, protocoles, files de tâches, transport, accusés de réception et synchronisation. | Définition du travail métier et de son contexte. |
+| Calcul | Déclaration des capacités, affectation et suivi d’exécution génériques. | Choix du cortex IA, stratégie cognitive, création ou modification des cortex et interprétation des résultats. |
+| État | Registre opérationnel local et mécanismes de réplication éventuellement retenus. | Données et états propres à l’application. |
+| Interface | Données communes de supervision et commandes génériques autorisées. | Menus et pages métier de ReineRouge, dans le cadre des contrats et permissions. |
+| Blockchain éventuelle | Couche générique d’identité, consensus et preuves, si sa nécessité est établie. | Règles métier qui déterminent quelles opérations ReineRouge souhaite publier ou valider. |
+
+## 6. Ce qui est actuel, visé et encore ouvert
+
+| Élément | État au commit documenté | Cible ou question ouverte |
+|---|---|---|
+| Noyau et lancement | Noyau local lancé en arrière-plan ; le cycle de base a été observé manuellement. | Fiabiliser tous les chemins et documenter les garanties de démarrage/arrêt. |
+| Registre | Registre local utilisé pour afficher l’état des composants ; persistance et portée limitées. | Définir registre métier, historique, persistance et réplication sans confondre ces usages. |
+| Bus et transport | KernelBus et IPC local TCP loopback présents dans le chemin de supervision. | Contrats interprocessus puis protocole réseau sécurisé entre instances. |
+| Interface | Supervision Rich disponible ; service commun et web non réalisés dans ce commit. | Service de données indépendant, clients console/web facultatifs, puis pages métier. |
+| Modules et calcul | Des modules/prototypes existent, mais leur chargement métier n’est pas démontré dans le démarrage normal. | API stable, cycle de vie, déclaration de capacités et ordonnancement de calcul. |
+| Plusieurs instances | Aucun réseau distribué opérationnel n’est constaté. | Nœuds maître/esclaves, tolérance aux coupures, files durables et synchronisation. |
+| Blockchain | Pas de chaîne opérationnelle constatée dans ce code. | Étudier sa fonction, les données ancrées, le consensus et la gouvernance après définition du réseau. |
+
+## 7. Décisions à prendre avant d’implémenter le réseau
+
+La vision décrit les résultats recherchés ; les choix suivants restent ouverts et ne doivent pas être considérés comme décidés :
+
+- Le maître est-il permanent, redondant, élu par consensus ou lié à l’utilisateur connecté ? Peut-il y en avoir plusieurs selon les tâches ?
+- Quelles tâches peuvent être exécutées hors ligne et comment éviter leur double exécution à la reconnexion ?
+- Comment attribuer une tâche, mesurer la confiance d’un résultat et traiter un nœud qui renvoie un résultat invalide ?
+- Quelles données peuvent quitter une instance, et lesquelles doivent rester locales ou chiffrées de bout en bout ?
+- Le registre distribué contient-il l’état courant, des événements signés, ou seulement des empreintes et preuves ?
+- Quelles opérations nécessitent un consensus ? La blockchain est-elle préférable à un journal append-only répliqué pour ces opérations ?
+- Comment sont gérés versions incompatibles, révocation d’un nœud, mise à jour logicielle et retour arrière ?
+- Quels critères mesurables détermineront qu’une instance est éligible : ressources, charge, latence, sécurité, version ou spécialisation ?
+
+## 8. Comment utiliser cette feuille de route
 
 Pour chaque évolution, mettre à jour trois éléments distincts :
 
