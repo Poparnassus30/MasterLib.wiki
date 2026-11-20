@@ -1,0 +1,1 @@
+ce qui est gardé en mémoire, comment les interfaces le lisent, où le JSON doit être écrit et ce qui reste à vérifier.
