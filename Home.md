@@ -32,6 +32,6 @@ MasterLib fournit aujourd’hui un noyau local lançable avec la commande master
 - **Squelette ou documentation** : l’intention est décrite, mais il n’existe pas d’implémentation utilisable.
 - **Défaut probable** : les appels et définitions du dépôt montrent une incohérence; la page d’audit en explique l’effet attendu.
 
-La page [0) MasterLib Wiki](https://github.com/Poparnassus30/MasterLib/wiki/0)-MasterLib-Wiki) présente la façon de lire cette documentation. Le [README du dépôt](https://github.com/Poparnassus30/MasterLib/blob/dev/readme.md) reste le guide d’utilisation et de lancement; ce Wiki détaille l’architecture et le code.
+La page [0) MasterLib Wiki](https://github.com/Poparnassus30/MasterLib/wiki/0%29-MasterLib-Wiki) présente la façon de lire cette documentation. Le [README du dépôt](https://github.com/Poparnassus30/MasterLib/blob/dev/readme.md) reste le guide d’utilisation et de lancement; ce Wiki détaille l’architecture et le code.
 
 Dernier état inspecté : branche dev, commit 4fac4f0a58808ede9b4abcea28888bb34ba5650e.
