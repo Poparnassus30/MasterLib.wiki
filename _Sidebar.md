@@ -16,3 +16,4 @@
 - [MasterStruct](https://github.com/Poparnassus30/MasterLib/wiki/12%29-MasterStruct-et-contrats-de-donn%C3%A9es)
 - [Dictionnaire des modules](https://github.com/Poparnassus30/MasterLib/wiki/13%29-Dictionnaire-des-modules-applicatifs)
 - [Diagnostic du commit 4fac4f0](https://github.com/Poparnassus30/MasterLib/wiki/14%29-Diagnostic-du-commit-4fac4f0)
+- [Objectifs et feuille de route](https://github.com/Poparnassus30/MasterLib/wiki/15%29-Objectifs-et-feuille-de-route)
