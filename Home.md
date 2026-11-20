@@ -29,6 +29,10 @@ MasterLib fournit aujourd’hui un noyau local lançable avec la commande master
 
 [Diagnostic du commit 4fac4f0](https://github.com/Poparnassus30/MasterLib/wiki/14%29-Diagnostic-du-commit-4fac4f0) — constats manuels du démarrage, diagnostic du message rouge après l’arrêt et défauts statiques repérés dans cette version.
 
+## Objectifs et vision finale
+
+[Objectifs et feuille de route](https://github.com/Poparnassus30/MasterLib/wiki/15%29-Objectifs-et-feuille-de-route) — finalité de MasterLib, séparation avec ReineRouge, vision du réseau maître/esclaves, calcul distribué, files de tâches et place envisagée de la blockchain. Cette page distingue explicitement la vision du code actuel.
+
 ## Méthode de lecture
 
 - **Présent et raccordé** : le chemin normal de MasterKernel l’utilise.
