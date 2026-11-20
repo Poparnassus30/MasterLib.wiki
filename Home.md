@@ -25,6 +25,8 @@ MasterLib fournit aujourd’hui un noyau local lançable avec la commande master
 | Paquet MasterStruct et contrats de données réellement définis | [MasterStruct et contrats de données](https://github.com/Poparnassus30/MasterLib/wiki/12%29-MasterStruct-et-contrats-de-donn%C3%A9es) |
 | Rôle et comportement des méthodes dans les modules applicatifs actuels | [Dictionnaire des modules applicatifs](https://github.com/Poparnassus30/MasterLib/wiki/13%29-Dictionnaire-des-modules-applicatifs) |
 
+| Diagnostic versionné du commit 4fac4f0 : constats manuels et défauts statiques | [Diagnostic du commit 4fac4f0](https://github.com/Poparnassus30/MasterLib/wiki/14%29-Diagnostic-du-commit-4fac4f0) |
+
 ## Méthode de lecture
 
 - **Présent et raccordé** : le chemin normal de MasterKernel l’utilise.
