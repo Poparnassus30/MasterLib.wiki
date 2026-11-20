@@ -1,0 +1,1 @@
+config/, data/logs/, data/registry/, data/runtime/, data/scan/ et le rôle de tree_project.txt.
