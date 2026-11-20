@@ -1,0 +1,1 @@
+format des messages, requêtes, réponses et erreurs.
