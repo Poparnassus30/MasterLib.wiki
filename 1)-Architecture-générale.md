@@ -1,0 +1,1 @@
+rôle de MasterBoot, MasterKernel, bus, transports, registre et services.
