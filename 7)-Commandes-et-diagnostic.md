@@ -1,0 +1,1 @@
+commandes master, symptômes courants et journaux à consulter.
