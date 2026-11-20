@@ -24,9 +24,9 @@ Une branche d’erreur de lancement utilise aussi le nom `chemin` sans qu’il s
 
 | Dossier | Contenu réel observé | État |
 |---|---|---|
-| `bitTensor/` | `main.py` vide et notes de conception. | Prototype non exécutable. |
-| `capteur_co2/` | Code de sonde, contrôle noyau, client et serveur; dépend de matériel et bibliothèques spécifiques. | Exemple de module expérimental, non chargé automatiquement par le noyau actuel. |
-| `cloudflare/` | Client API, configuration et routeur de commande. | Code de module autonome; pas un plugin branché au registre/bus via un contrat commun. |
+| `module_bittensor/` | `main.py` vide et notes de conception. | Prototype non exécutable. |
+| `module_capteur_co2/` | `CNoyau.py`, `CSonde.py`, `SondeCo2_client.py`, `SondeCo2_serveur.py`, README et licence; dépend du matériel Raspberry Pi/I²C et de bibliothèques dédiées. | Code expérimental autonome, non chargé automatiquement par le noyau actuel. |
+| `module_cloudflare/` | `main.py`, `config.yml`, `readme.md` et paquet interne `module_cloudflare/` contenant `config.py` et `module_cloudflare.py`. | Code autonome, avec incohérence d’import dans son point d’entrée; pas un plugin branché au registre/bus.
 | `module_ia/` | Documentation et fichier d’initialisation vide. | Documentation d’intention, pas de cortex IA opérationnel. |
 | `module_outils_audit/` | Script Python et scripts shell/PowerShell d’audit. | Outils ponctuels, pas une extension intégrée au cycle du noyau. |
 | `module_reinerouge/` | Descripteur et documentation. | Pas d’implémentation métier chargée par MasterLib. |
