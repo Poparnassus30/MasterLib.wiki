@@ -1,0 +1,1 @@
+comment les modules s’enregistreront et comment leurs futures vues pourront s’intégrer.
