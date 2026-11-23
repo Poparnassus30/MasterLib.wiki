@@ -17,3 +17,4 @@
 - [Dictionnaire des modules](https://github.com/Poparnassus30/MasterLib/wiki/13%29-Dictionnaire-des-modules-applicatifs)
 - [Diagnostic du commit 4fac4f0](https://github.com/Poparnassus30/MasterLib/wiki/14%29-Diagnostic-du-commit-4fac4f0)
 - [Objectifs et feuille de route](https://github.com/Poparnassus30/MasterLib/wiki/15%29-Objectifs-et-feuille-de-route)
+- [Gestion des erreurs](https://github.com/Poparnassus30/MasterLib/wiki/16%29-Gestion-des-erreurs)

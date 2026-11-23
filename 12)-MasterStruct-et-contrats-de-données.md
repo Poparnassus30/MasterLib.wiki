@@ -37,4 +37,4 @@ Il ne faut donc pas encore utiliser les termes « event-sourcing », « paquet d
 
 Cette liste est une proposition de passage des notes à une API. Elle ne décrit pas un travail déjà réalisé.
 
-[KernelBus et transport IPC](https://github.com/Poparnassus30/MasterLib/wiki/4%29-KernelBus-et-transport-IPC) · [Registre](https://github.com/Poparnassus30/MasterLib/wiki/3%29-Registre) · [Modules et extensions](https://github.com/Poparnassus30/MasterLib/wiki/8%29-Modules-et-extensions) · [Problèmes connus et dette technique](https://github.com/Poparnassus30/MasterLib/wiki/9%29-Probl%C3%A8mes-connus-et-dette-technique)
+[KernelBus et transport IPC](https://github.com/Poparnassus30/MasterLib/wiki/4%29-KernelBus-et-transport-IPC) · [Gestion des erreurs](https://github.com/Poparnassus30/MasterLib/wiki/16%29-Gestion-des-erreurs) · [Registre](https://github.com/Poparnassus30/MasterLib/wiki/3%29-Registre) · [Modules et extensions](https://github.com/Poparnassus30/MasterLib/wiki/8%29-Modules-et-extensions) · [Problèmes connus et dette technique](https://github.com/Poparnassus30/MasterLib/wiki/9%29-Probl%C3%A8mes-connus-et-dette-technique)

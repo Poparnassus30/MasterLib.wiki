@@ -77,4 +77,4 @@ Le nom du chemin contient le mot `sockets`, mais la version actuelle est un **so
 - Le transport est local seulement. Le réseau DHT/LAN et les échanges inter-instances ne sont pas branchés.
 - L’endpoint et le secret sont des fichiers runtime, pas le registre applicatif ni une source d’état métier.
 
-[Registre local](3)-Registre) · [IHM](5)-IHM) · [Chemins et fichiers de données](6)-Chemins-et-fichiers-de-données) · [Problèmes connus et dette technique](9)-Problèmes-connus-et-dette-technique)
+[Registre local](3)-Registre) · [IHM](5)-IHM) · [Chemins et fichiers de données](6)-Chemins-et-fichiers-de-données) · [Gestion des erreurs](16)-Gestion-des-erreurs) · [Problèmes connus et dette technique](9)-Problèmes-connus-et-dette-technique)

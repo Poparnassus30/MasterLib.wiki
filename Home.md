@@ -11,6 +11,7 @@ MasterLib fournit aujourd’hui un noyau local lançable avec la commande master
 3. [Registre](https://github.com/Poparnassus30/MasterLib/wiki/3%29-Registre) — objets suivis, états, sauvegarde et limites.
 4. [KernelBus et transport IPC](https://github.com/Poparnassus30/MasterLib/wiki/4%29-KernelBus-et-transport-IPC) — échanges entre le client de supervision et le noyau.
 5. [IHM](https://github.com/Poparnassus30/MasterLib/wiki/5%29-IHM) — fonctionnement actuel de Rich et conception indépendante prévue pour la console et le web.
+6. [Gestion des erreurs](https://github.com/Poparnassus30/MasterLib/wiki/16%29-Gestion-des-erreurs) — format commun proposé, espaces de codes et passage progressif des logs libres aux erreurs structurées.
 
 ## Référence par sujet
 
@@ -24,6 +25,7 @@ MasterLib fournit aujourd’hui un noyau local lançable avec la commande master
 | Configuration, système, sous-processus et threads | [Système, configuration et gestionnaires](https://github.com/Poparnassus30/MasterLib/wiki/11%29-Syst%C3%A8me,-configuration-et-gestionnaires) |
 | Paquet MasterStruct et contrats de données réellement définis | [MasterStruct et contrats de données](https://github.com/Poparnassus30/MasterLib/wiki/12%29-MasterStruct-et-contrats-de-donn%C3%A9es) |
 | Rôle et comportement des méthodes dans les modules applicatifs actuels | [Dictionnaire des modules applicatifs](https://github.com/Poparnassus30/MasterLib/wiki/13%29-Dictionnaire-des-modules-applicatifs) |
+| Proposition de contrat commun d’erreurs et état de son adoption | [Gestion des erreurs](https://github.com/Poparnassus30/MasterLib/wiki/16%29-Gestion-des-erreurs) |
 
 ## Diagnostic versionné
 
