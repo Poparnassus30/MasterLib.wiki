@@ -1,7 +1,7 @@
 ### MasterLib Wiki
 
 - [Accueil](https://github.com/Poparnassus30/MasterLib/wiki)
-- [0) MasterLib Wiki - Comment lire le Wiki](https://github.com/Poparnassus30/MasterLib/wiki/0%29-MasterLib-Wiki)
+- [Comment lire le Wiki](https://github.com/Poparnassus30/MasterLib/wiki/0%29-MasterLib-Wiki)
 - [Architecture](https://github.com/Poparnassus30/MasterLib/wiki/1%29-Architecture-g%C3%A9n%C3%A9rale)
 - [Démarrage / arrêt](https://github.com/Poparnassus30/MasterLib/wiki/2%29-D%C3%A9marrage-et-arr%C3%AAt)
 - [Registre](https://github.com/Poparnassus30/MasterLib/wiki/3%29-Registre)
